@@ -1,0 +1,429 @@
+/* src/index.css */
+
+:root {
+  /* ── Background ───────────────────────────────── */
+  --bg-base:    #000000;
+  --bg-card:    #121212;
+  --bg-input:   #1E1E1E;
+  --bg-hover:   #2A2A2A;
+
+  /* ── Accent Colors (Monochrome) ──────────────── */
+  --color-income:   #7ae26c;
+  --color-expense:  #c73e3e;
+  --color-invest:   #7abee6;
+  --color-warning:  #ecb53d;
+
+  /* ── Text ────────────────────────────────────── */
+  --text-primary:   #FFFFFF;
+  --text-secondary: #B3B3B3;
+  --text-muted:     #6E6E6E;
+
+  /* ── Borders ─────────────────────────────────── */
+  --border: #303030;
+
+  /* ── Spacing ─────────────────────────────────── */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+
+  /* ── Shape ───────────────────────────────────── */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+
+  /* ── Font ────────────────────────────────────── */
+  --font: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* ── Reset ─────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100vh;
+  /* prevents horizontal scroll on mobile */
+  overflow-x: hidden;
+}
+
+ul, ol { list-style: none; }
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* ── App layout — desktop ──────────────────────────── */
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ── Sidebar — desktop only ────────────────────────── */
+.sidebar {
+  width: 220px;
+  background: var(--bg-card);
+  border-right: 1px solid var(--border);
+  padding: var(--space-6) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  z-index: 100;
+}
+
+/* ── Main content area ─────────────────────────────── */
+.main-content {
+  margin-left: 220px;
+  flex: 1;
+  padding: var(--space-8);
+  max-width: 960px;
+  /* bottom padding so content isn't hidden behind bottom nav on mobile */
+  padding-bottom: 100px;
+}
+
+/* ── Bottom nav — mobile only, hidden on desktop ───── */
+.bottom-nav {
+  display: none;   /* hidden by default — shown via media query below */
+}
+
+/* ── Page title ────────────────────────────────────── */
+.page-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: var(--space-6);
+}
+
+/* ── Cards ─────────────────────────────────────────── */
+.card {
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+
+.summary-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+}
+
+.summary-card .label {
+  font-size: 11px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: var(--space-2);
+}
+
+.summary-card .amount {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.summary-card .sub {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: var(--space-1);
+}
+
+/* ── Buttons ───────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+  transition: opacity 0.15s;
+}
+
+.btn:hover { opacity: 0.85; }
+
+.btn-primary {
+  background: var(--color-income);
+  color: #000;   /* black text on bright teal reads better */
+}
+
+.btn-danger {
+  background: #2A0000;
+  color: var(--color-expense);
+  border: 1px solid #4A0000;
+}
+
+.btn-ghost {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+/* ── Forms ─────────────────────────────────────────── */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.form-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.form-input {
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3) var(--space-4);
+  color: var(--text-primary);
+  width: 100%;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.form-input:focus {
+  border-color: var(--color-income);
+}
+
+.form-input::placeholder {
+  color: var(--text-muted);
+}
+
+/* ── Sidebar nav ───────────────────────────────────── */
+.sidebar-brand {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: var(--space-6);
+  padding-left: var(--space-2);
+  letter-spacing: -0.02em;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.15s, color 0.15s;
+}
+
+.nav-link:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.nav-link.active {
+  background: var(--bg-hover);
+  color: var(--color-income);
+}
+
+/* ── Transaction list ──────────────────────────────── */
+.txn-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.txn-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-input);
+  border-radius: var(--radius-sm);
+}
+
+.txn-row:hover { background: var(--bg-hover); }
+
+.txn-category {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.txn-note {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.txn-date {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.txn-amount {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.txn-amount.income     { color: var(--color-income); }
+.txn-amount.expense    { color: var(--color-expense); }
+.txn-amount.investment { color: var(--color-invest); }
+
+.metric-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 6px;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+/* ── Budget bars ───────────────────────────────────── */
+.budget-bar-wrap { margin-bottom: var(--space-4); }
+
+.budget-bar-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: var(--space-2);
+}
+
+.budget-bar-track {
+  height: 6px;
+  background: var(--bg-input);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.budget-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.3s ease;
+}
+
+.budget-bar-fill.safe    { background: var(--color-income); }
+.budget-bar-fill.warning { background: var(--color-warning); }
+.budget-bar-fill.danger  { background: var(--color-expense); }
+
+/* ── States ────────────────────────────────────────── */
+.loading-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  color: var(--text-secondary);
+  background: var(--bg-base);
+}
+
+.empty-state {
+  text-align: center;
+  padding: var(--space-10) var(--space-4);
+  color: var(--text-secondary);
+}
+
+.empty-state .empty-title {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: var(--space-2);
+}
+
+/* ── MOBILE ────────────────────────────────────────── */
+@media (max-width: 768px) {
+
+  /* Hide desktop sidebar on mobile */
+  .sidebar {
+    display: none;
+  }
+
+  /* Content fills full width, no left margin */
+  .main-content {
+    margin-left: 0;
+    padding: var(--space-4);
+    padding-bottom: 90px;   /* space for bottom nav */
+  }
+
+  .page-title {
+    font-size: 20px;
+  }
+
+  /* Summary cards: 2 columns on mobile */
+  .summary-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .summary-card .amount {
+    font-size: 18px;
+  }
+
+  /* ── Bottom navigation bar ── */
+  .bottom-nav {
+    display: flex;                    /* shown on mobile */
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 64px;
+    background: var(--bg-card);
+    border-top: 1px solid var(--border);
+    z-index: 100;
+  }
+
+  .bottom-nav-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    color: var(--text-muted);
+    font-size: 10px;
+    font-weight: 500;
+    transition: color 0.15s;
+    padding: var(--space-2) 0;
+  }
+
+  .bottom-nav-item.active {
+    color: var(--color-income);
+  }
+
+  .bottom-nav-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--color-income);
+    margin-top: 2px;
+  }
+}

@@ -1,0 +1,22 @@
+# Dependencies — never commit these, npm install recreates them
+node_modules
+
+# Build output — Vercel builds this itself
+dist
+
+# Environment variables — contains your Supabase secret keys
+.env
+.env.local
+.env.production
+
+# Editor and OS files — not part of the project
+.DS_Store
+.vscode
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Vite cache
+.vite
