@@ -2,10 +2,9 @@
 
 import { useMemo } from 'react'
 import { useApp } from '../context/AppContext'
-import { filterByMonth, currentMonth, filterByToday } from '../services/dateFilter'
+import { filterByMonth, currentMonth } from '../services/dateFilter'
 import { calcMonthSummary } from '../services/monthCalc'
 import { calcYearlySummary } from '../services/monthCalc'
-import type { Transaction } from '../types'
 
 export default function Dashboard() {
   const { state } = useApp()
@@ -27,11 +26,6 @@ export default function Dashboard() {
   const yearlySummary = useMemo(
     () => calcYearlySummary(transactions, year),
     [transactions, year]
-  )
-
-  const todayTxns = useMemo(
-    () => filterByToday(transactions),
-    [transactions]
   )
 
   return (
@@ -180,52 +174,12 @@ export default function Dashboard() {
 
       </div>
 
-      {/* ── Today's transactions ───────────────────────── */}
-      <div className="card">
-        <p style={{ fontWeight: '600', marginBottom: 'var(--space-4)' }}>
-          Today
-        </p>
-
-        {todayTxns.length === 0 ? (
-          <div className="empty-state">
-            <p className="empty-title">Nothing logged today</p>
-            <p>Go to Expenses or Income to add an entry</p>
-          </div>
-        ) : (
-          <div className="txn-list">
-            {todayTxns.map(txn => (
-              <TxnRow key={txn.id} txn={txn} />
-            ))}
-          </div>
-        )}
-      </div>
-
-    </div>
-  )
-}
-
-function TxnRow({ txn }: { txn: Transaction }) {
-  const sign = txn.kind === 'income' ? '+' : '−'
-  return (
-    <div className="txn-row">
-      <div>
-        <p className="txn-category">{capitalize(txn.category)}</p>
-        {txn.note && <p className="txn-note">{txn.note}</p>}
-      </div>
-      <div style={{ textAlign: 'right' }}>
-        <p className={`txn-amount ${txn.kind}`}>{sign}{formatINR(txn.amount)}</p>
-        <p className="txn-date">{txn.date}</p>
-      </div>
     </div>
   )
 }
 
 function formatINR(amount: number): string {
   return '₹' + Math.abs(amount).toLocaleString('en-IN')
-}
-
-function capitalize(str: string): string {
-  return str.charAt(0).toUpperCase() + str.slice(1)
 }
 
 function savingsColor(rate: number): string {

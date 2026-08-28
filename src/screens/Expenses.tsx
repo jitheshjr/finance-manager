@@ -1,23 +1,21 @@
 // src/screens/Expenses.tsx
 
-import { useState, useMemo } from 'react'
+import { useState } from 'react'
 import { useApp } from '../context/AppContext'
-import { filterByMonth, currentMonth } from '../services/dateFilter'
 import type { TransactionKind, ExpenseCategory, IncomeCategory, InvestmentCategory, AnyCategory } from '../types'
 
 // ── Category options ──────────────────────────────────────────
 
 const expenseCategories: ExpenseCategory[] = [
-  'rent', 'electricity', 'food', 'transport',
-  'internet', 'phone', 'health', 'entertainment', 'clothing', 'misc'
+  'rent', 'food', 'snacks', 'transport', 'fuel', 'health', 'entertainment', 'grooming', 'gifting', 'misc'
 ]
 
 const incomeCategories: IncomeCategory[] = [
-  'salary', 'freelance', 'gift', 'other'
+  'salary', 'gift', 'returns', 'interest', 'other'
 ]
 
 const investmentCategories: InvestmentCategory[] = [
-  'sip', 'stocks', 'crypto', 'fd', 'rd', 'other'
+  'mutual_funds', 'stocks', 'crypto', 'fd', 'rd', 'other'
 ]
 
 function categoriesFor(kind: TransactionKind): AnyCategory[] {
@@ -29,7 +27,7 @@ function categoriesFor(kind: TransactionKind): AnyCategory[] {
 // ── Main component ────────────────────────────────────────────
 
 export default function Expenses() {
-  const { state, addTransaction, deleteTransaction } = useApp()
+  const { addTransaction } = useApp()
 
   // Form state
   const [kind, setKind]             = useState<TransactionKind>('expense')
@@ -38,20 +36,6 @@ export default function Expenses() {
   const [note, setNote]             = useState<string>('')
   const [date, setDate]             = useState<string>(today())
   const [submitting, setSubmitting] = useState(false)
-
-  // List state
-  const [selectedMonth, setSelectedMonth] = useState(currentMonth())
-
-  // Filter + sort transactions for the selected month
-  const monthTxns = useMemo(
-    () => filterByMonth(state.transactions, selectedMonth),
-    [state.transactions, selectedMonth]
-  )
-
-  const sorted = useMemo(
-    () => [...monthTxns].sort((a, b) => b.date.localeCompare(a.date)),
-    [monthTxns]
-  )
 
   // ── Handlers ────────────────────────────────────────────────
 
@@ -78,11 +62,6 @@ export default function Expenses() {
     setNote('')
     setDate(today())
     setSubmitting(false)
-  }
-
-  async function handleDelete(id: string) {
-    if (!window.confirm('Delete this transaction?')) return
-    await deleteTransaction(id)
   }
 
   // ── Render ───────────────────────────────────────────────────
@@ -146,7 +125,7 @@ export default function Expenses() {
           <input
             className="form-input"
             type="text"
-            placeholder="e.g. Zomato order"
+            placeholder=""
             value={note}
             onChange={e => setNote(e.target.value)}
           />
@@ -172,50 +151,6 @@ export default function Expenses() {
         </button>
       </div>
 
-      <div className="card">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 'var(--space-4)' }}>
-          <p style={{ fontWeight: '600' }}>Transactions</p>
-          <input
-            className="form-input"
-            type="month"
-            value={selectedMonth}
-            onChange={e => setSelectedMonth(e.target.value)}
-            style={{ width: 'auto' }}
-          />
-        </div>
-
-        {sorted.length === 0 ? (
-          <div className="empty-state">
-            <p className="empty-title">No transactions this month</p>
-            <p>Add one using the form above</p>
-          </div>
-        ) : (
-          <div className="txn-list">
-            {sorted.map(txn => (
-              <div key={txn.id} className="txn-row">
-                <div>
-                  <p className="txn-category">{capitalize(txn.category)}</p>
-                  {txn.note && <p className="txn-note">{txn.note}</p>}
-                  <p className="txn-date">{txn.date}</p>
-                </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)' }}>
-                  <p className={`txn-amount ${txn.kind}`}>
-                    {txn.kind === 'income' ? '+' : '−'}{formatINR(txn.amount)}
-                  </p>
-                  <button
-                    className="btn btn-danger"
-                    onClick={() => handleDelete(txn.id)}
-                    style={{ padding: 'var(--space-1) var(--space-3)', fontSize: '12px' }}
-                  >
-                    Delete
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
-
     </div>
   )
 }
@@ -230,10 +165,6 @@ function kindColor(kind: TransactionKind): string {
   if (kind === 'income')     return 'var(--color-income)'
   if (kind === 'investment') return 'var(--color-invest)'
   return 'var(--color-expense)'
-}
-
-function formatINR(amount: number): string {
-  return '₹' + Math.abs(amount).toLocaleString('en-IN')
 }
 
 function capitalize(str: string): string {

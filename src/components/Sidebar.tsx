@@ -10,9 +10,8 @@ import { NavLink } from 'react-router-dom'
 // This makes it easy to add or reorder items later.
 const navItems = [
   { to: '/',            label: 'Dashboard'   },
-  { to: '/expenses',    label: 'Expenses'    },
-  { to: '/income',      label: 'Income'      },
-  { to: '/investments', label: 'Investments' },
+  { to: '/expenses',    label: 'Add Entry'   },
+  { to: '/history',     label: 'History'     },
   { to: '/budget',      label: 'Budget'      },
   { to: '/insights',    label: 'Insights'    },
 ]

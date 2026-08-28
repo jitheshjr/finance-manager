@@ -7,8 +7,7 @@ import { useApp } from './context/AppContext'
 import Sidebar from './components/Sidebar'
 import Dashboard   from './screens/Dashboard'
 import Expenses    from './screens/Expenses'
-import Income      from './screens/Income'
-import Investments from './screens/Investments'
+import History     from './screens/History'
 import Budget      from './screens/Budget'
 import Insights    from './screens/Insights'
 
@@ -31,8 +30,7 @@ function AppLayout() {
         <Routes>
           <Route path="/"            element={<Dashboard />}   />
           <Route path="/expenses"    element={<Expenses />}    />
-          <Route path="/income"      element={<Income />}      />
-          <Route path="/investments" element={<Investments />} />
+          <Route path="/history"     element={<History />}     />
           <Route path="/budget"      element={<Budget />}      />
           <Route path="/insights"    element={<Insights />}    />
         </Routes>

@@ -3,19 +3,19 @@ export type TransactionKind = 'income' | 'expense' | 'investment'
 
 export type ExpenseCategory =
   | 'rent'
-  | 'electricity'
   | 'food'
+  | 'snacks'
   | 'transport'
-  | 'internet'
-  | 'phone'
+  | 'fuel'
   | 'health'
   | 'entertainment'
-  | 'clothing'
+  | 'grooming'
+  | 'gifting'
   | 'misc'
 
-export type IncomeCategory = 'salary' | 'freelance' | 'gift' | 'other'
+export type IncomeCategory = 'salary' | 'gift' | 'returns' | 'interest' | 'other'
 
-export type InvestmentCategory = 'sip' | 'stocks' | 'crypto' | 'fd' | 'rd' | 'other'
+export type InvestmentCategory = 'mutual_funds' | 'stocks' | 'crypto' | 'fd' | 'rd' | 'other'
 
 export type AnyCategory = ExpenseCategory | IncomeCategory | InvestmentCategory
 
@@ -26,7 +26,7 @@ export interface Transaction {
   kind: TransactionKind    // 'income' | 'expense' | 'investment'
   category: AnyCategory    // which sub-category
   amount: number           // always positive — e.g. 15000 not -15000
-  note: string             // optional description, e.g. "Zomato order"
+  note: string             // optional description, 
   date: string             // ISO date string: "2026-06-22"
   created_at: string       // timestamp, filled by Supabase automatically
 }

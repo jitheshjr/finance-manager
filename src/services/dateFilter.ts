@@ -23,12 +23,6 @@ export function filterByYear(
   return transactions.filter(t => t.date.startsWith(String(year)))
 }
 
-// Returns transactions for today specifically — used on Dashboard
-export function filterByToday(transactions: Transaction[]): Transaction[] {
-  const today = new Date().toISOString().split('T')[0]  // "2026-06-22"
-  return transactions.filter(t => t.date === today)
-}
-
 // Helper: get the current month string "YYYY-MM"
 // Used so screens don't have to build this string themselves
 export function currentMonth(): string {

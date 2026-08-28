@@ -5,9 +5,8 @@ import { NavLink } from 'react-router-dom'
 
 const navItems = [
   { to: '/',            label: 'Home',    icon: '⌂' },
-  { to: '/expenses',    label: 'Expenses', icon: '↕' },
-  { to: '/income',      label: 'Income',   icon: '↑' },
-  { to: '/investments', label: 'Invest',   icon: '◎' },
+  { to: '/expenses',    label: 'Add',      icon: '↕' },
+  { to: '/history',     label: 'History',  icon: '☷' },
   { to: '/budget',      label: 'Budget',   icon: '▤' },
   { to: '/insights',    label: 'Insights', icon: '◈' },
 ]

@@ -1,6 +1,6 @@
 // src/screens/Insights.tsx
 
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import {
   BarChart, Bar,
   LineChart, Line,
@@ -22,7 +22,7 @@ export default function Insights() {
   const { state } = useApp()
   const { transactions } = state
 
-  const month = currentMonth()
+  const [breakdownMonth, setBreakdownMonth] = useState(currentMonth())
 
   // ── Build data for all three charts ─────────────────────────
 
@@ -34,8 +34,8 @@ export default function Insights() {
 
   // This month's expense breakdown by category — used by pie chart
   const thisMonthTxns = useMemo(
-    () => filterByMonth(transactions, month),
-    [transactions, month]
+    () => filterByMonth(transactions, breakdownMonth),
+    [transactions, breakdownMonth]
   )
 
   const categoryData = useMemo(
@@ -177,9 +177,23 @@ export default function Insights() {
 
       {/* ── Chart 2: Expense breakdown pie chart ───────── */}
       <div className="card" style={{ marginBottom: 'var(--space-6)' }}>
-        <p style={{ fontWeight: '600', marginBottom: 'var(--space-5)' }}>
-          Expense Breakdown — this month
-        </p>
+        <div style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          marginBottom: 'var(--space-5)'
+        }}>
+          <p style={{ fontWeight: '600' }}>
+            Expense Breakdown
+          </p>
+          <input
+            className="form-input"
+            type="month"
+            value={breakdownMonth}
+            onChange={e => setBreakdownMonth(e.target.value)}
+            style={{ width: 'auto' }}
+          />
+        </div>
 
         {categoryData.length === 0 ? (
           <div className="empty-state">

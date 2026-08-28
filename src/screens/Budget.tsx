@@ -8,8 +8,7 @@ import type { ExpenseCategory } from '../types'
 
 // All categories a user can set a budget for
 const ALL_CATEGORIES: ExpenseCategory[] = [
-  'rent', 'electricity', 'food', 'transport',
-  'internet', 'phone', 'health', 'entertainment', 'clothing', 'misc'
+  'rent', 'food', 'snacks', 'transport', 'fuel', 'health', 'entertainment', 'grooming', 'gifting', 'misc'
 ]
 
 export default function Budget() {
